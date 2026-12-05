@@ -1634,7 +1634,7 @@ impl<V: View> ViewElement<V> {
         } else {
             // Stateless path: isolate subtree via type name (no entity identity).
             window.with_id(
-                ElementId::Name(std::any::type_name::<V>().into()),
+                ElementId::Name(crate::SharedString::new_static(std::any::type_name::<V>())),
                 |window| {
                     let mut element =
                         crate::view::render_view(self.view.take().unwrap(), window, cx);
@@ -1665,7 +1665,7 @@ impl<V: View> ViewElement<V> {
                 unreachable!("a stateless view is always built");
             };
             window.with_id(
-                ElementId::Name(std::any::type_name::<V>().into()),
+                ElementId::Name(crate::SharedString::new_static(std::any::type_name::<V>())),
                 |window| {
                     element.prepaint(window, cx);
                 },
@@ -2070,7 +2070,7 @@ fn paint_component(
     let ViewPrepaint::Built { element, .. } = prepaint else {
         unreachable!("a stateless view is always built");
     };
-    window.with_id(ElementId::Name(name.into()), |window| {
+    window.with_id(ElementId::Name(crate::SharedString::new_static(name)), |window| {
         element.paint(window, cx);
     });
 }
